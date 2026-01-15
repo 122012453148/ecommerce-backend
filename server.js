@@ -27,10 +27,10 @@ app.get("/test", (req, res) => {
 
 // DB
 mongoose
-  mongoose.connect(process.env.MONGO_URI)
-
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("✅ MongoDB Connected"))
-  .catch(console.error);
+  .catch(err => console.error("❌ MongoDB Error:", err));
+
 
 // Server
 const PORT = process.env.PORT || 5000;
